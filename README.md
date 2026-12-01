@@ -43,7 +43,7 @@ docs/           Entregables del curso, una carpeta por fase de CRISP-DM
   4_modeling/                 Modeling (v1 y v2)
   5_datos/                    Reporte del Reto Datos
   6_evaluation/               Evaluation
-  privacidad_seguridad/       Reportes individuales de privacidad y seguridad
+  privacidad_seguridad/       Reportes individuales de privacidad y seguridad y bitácora de cierre
 .github/        Plantilla de PR y CI (protección de datos y lint)
 ```
 
