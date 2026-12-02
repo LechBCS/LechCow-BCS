@@ -28,3 +28,7 @@ derby.log
 # Contexto local de Claude Code (no se sube)
 CLAUDE.md
 .claude/
+
+# Aplicación: SAM se descarga solo (162 MB, pasa el límite de GitHub) y el historial tiene aretes del CAETEC
+app/pesos/sam2.1_b.pt
+app/registros/
