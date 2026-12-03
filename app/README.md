@@ -46,6 +46,8 @@ Los resultados aparecen en una tabla (recorte, BCS, BCS continuo y si conviene r
 
 El historial se guarda en `registros/historial.csv` y se acumula entre sesiones; una foto ya guardada no se duplica. En la pestaña **Historial** se puede buscar por arete, corregir un arete o borrar filas (**Guardar cambios**) y descargar todo en CSV. El archivo tiene los aretes de las vacas, así que no se sube al repositorio.
 
+[Ver el video de demostración en Google Drive](https://drive.google.com/file/d/1I6E7aKFOGxd0CiETzrhZCsqCxTpsfD0F/view?usp=drive_link)
+
 ## Requisitos de la computadora
 
 | | Mínimo | Recomendado |
