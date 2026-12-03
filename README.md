@@ -31,19 +31,31 @@ Ninguna vaca aparece en más de una partición, para que el modelo no aprenda a 
 
 El volumen total (~5.8 GB, sin datos en tiempo real) no requiere un enfoque de Big Data, pero el pipeline está escrito en PySpark para poder escalar (ver Paso 9 del notebook de ETL).
 
+## Aplicación local
+
+El modelo final se entrega como una aplicación en Streamlit (`app/`) que corre en una computadora del CAETEC, sin servidor y sin enviar las fotos a ningún servicio externo. Recibe fotos de la vista trasera (o una carpeta completa) y devuelve el BCS estimado, con un historial que se descarga en CSV.
+
+Pipeline: detector YOLO (caja de la vaca) → SAM 2.1 + CLAHE (recorte) → DINOv2-L congelado → Ridge. Con el detector, el MAE en test es 0.211.
+
+Los pesos entrenados (detector y Ridge) están en `app/pesos/`; SAM 2.1 y DINOv2-L se descargan solos la primera vez. Instalación, requisitos de la computadora y uso en [`app/README.md`](app/README.md).
+
 ## Estructura del repositorio
 
 ```
+app/            Aplicación local (Streamlit): app.py, pipeline.py, requirements.txt y README
 notebooks/      Pipeline en orden: 1_datos, 2_recortes, 3_modelado_yolo_cnn, 4_modelado_dinov2, 5_evaluacion
 data/sample/    Muestra de ScienceDB generada por el ETL (imágenes, muestra.csv, folds_resumen.csv)
-docs/           Entregables del curso, una carpeta por fase de CRISP-DM
-  1_business_understanding/   Business Understanding, One Page y MoU con el CAETEC
-  2_data_understanding/       Data Understanding y reporte de calidad de datos
-  3_data_preparation/         Data Preparation e inventario de limpieza
-  4_modeling/                 Modeling (v1 y v2)
-  5_datos/                    Reporte del Reto Datos
-  6_evaluation/               Evaluation
-  privacidad_seguridad/       Reportes individuales de privacidad y seguridad y bitácora de cierre
+docs/           Entregables del curso, una carpeta por fase de CRISP-DM en orden de entrega
+  1_business_understanding/      Business Understanding, One Page y MoU con el CAETEC
+  2_data_understanding/          Data Understanding y reporte de calidad de datos
+  3_data_preparation/            Data Preparation e inventario de limpieza
+  4_modeling/                    Modeling (primera iteración)
+  5_datos/                       Reporte del Reto Datos
+  6_data_preparation_v2/         Data Preparation, segunda versión
+  7_modeling_v2/                 Modeling, segunda versión
+  8_evaluation/                  Evaluation
+  9_business_understanding_v2/   Business Understanding de la segunda iteración
+  privacidad_seguridad/          Reportes individuales de privacidad y seguridad y bitácora de cierre
 .github/        Plantilla de PR y CI (protección de datos y lint)
 ```
 

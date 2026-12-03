@@ -19,9 +19,9 @@ jobs:
           if [ -n "$bad$imgs" ]; then
             echo "::error::Archivos no permitidos en el repo:"; printf '%s\n' $bad $imgs; exit 1
           fi
-      - name: Archivos grandes (> 5 MB)
+      - name: Archivos grandes (> 5 MB, excepto los pesos de la aplicación)
         run: |
-          big=$(git ls-files -z | xargs -0 du -k | awk '$1 > 5120 {print $2}')
+          big=$(git ls-files -z | xargs -0 du -k | awk '$1 > 5120 {print $2}' | grep -v '^app/pesos/' || true)
           if [ -n "$big" ]; then echo "::error::Archivos > 5 MB:"; echo "$big"; exit 1; fi
 
   lint:
