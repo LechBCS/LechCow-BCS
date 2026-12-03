@@ -51,10 +51,15 @@ docs/           Entregables del curso, una carpeta por fase de CRISP-DM en orden
   3_data_preparation/            Data Preparation e inventario de limpieza
   4_modeling/                    Modeling (primera iteración)
   5_datos/                       Reporte del Reto Datos
-  6_data_preparation_v2/         Data Preparation, segunda versión
+  6_data_preparation_v2/         Data Preparation, segunda versión, e inventario de limpieza en dos rondas
   7_modeling_v2/                 Modeling, segunda versión
   8_evaluation/                  Evaluation
-  9_business_understanding_v2/   Business Understanding de la segunda iteración
+  9_business_understanding_v2/   Business Understanding y One Page de la segunda iteración
+  10_data_understanding_v2/      Data Understanding de la segunda iteración
+  11_data_preparation_v3/        Data Preparation de la segunda iteración
+  12_modeling_v3/                Modeling de la segunda iteración (YOLO, ResNet-50 y DINOv2-L)
+  13_evaluation_v2/              Evaluation de la segunda iteración
+  14_deployment/                 Deployment (aplicación local, monitoreo, reporte final y revisión del proyecto) y presentación final
   privacidad_seguridad/          Reportes individuales de privacidad y seguridad y bitácora de cierre
 .github/        Plantilla de PR y CI (protección de datos y lint)
 ```
